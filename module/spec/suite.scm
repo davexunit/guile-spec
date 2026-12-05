@@ -6,7 +6,8 @@
   #:export (describe
             it
             expect
-            spec-run))
+            spec-run
+            results-fail))
 
 (define-record-type <spec-suite>
   (make-suite description before-each after-each specs)
@@ -89,8 +90,10 @@
     (display "Errors:\n")
     (newline)
     (for-each display-spec-error (results-errors results)))
-  (print-results (reduce combine-results (empty-results)
+  (let ((results (reduce combine-results (empty-results)
                          (map (lambda (suite) (run-suite suite "" 0)) suites))))
+    (print-results results)
+    results))
 
 (define (run-suite suite desc-prefix indent)
   (define (before-each)
