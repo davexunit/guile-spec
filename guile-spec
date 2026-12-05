@@ -13,7 +13,8 @@
 (define options (getopt-long (command-line) option-spec))
 
 (define (run-specs)
-  (spec-run (map load (option-ref options '() #f))))
+  (let ((results (spec-run (map load (option-ref options '() #f)))))
+    (exit (if (zero? (results-fail results)) 0 1))))
 
 (define (main)
   (define (help-wanted?)

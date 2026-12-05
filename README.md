@@ -87,10 +87,14 @@ $ guile-spec spec/my_spec.scm
 
 Note: the result of calling `load` on a spec file *must* be a `<spec-suite>`.
 
+The runner exits with status `1` if any spec fails, and `0` if all specs pass.
+
 Hacking
 -------
 There are tons of features missing to make this a real BDD
 library. Patches welcome.
+
+Run the exit-status regression tests with `guile tests/exit-status.scm`.
 
 Contributors
 ------------
